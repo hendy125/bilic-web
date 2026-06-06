@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Activity;
 use App\Models\ContactMessage;
+use App\Models\Partner;
 use App\Models\Program;
 use App\Models\SiteSetting;
 use Illuminate\Http\Request;
@@ -106,6 +107,13 @@ class PageController extends Controller
 
         $s = SiteSetting::getGroup('activities');
         return view('activity-detail', compact('activity', 'related', 's'));
+    }
+
+    public function partners()
+    {
+        $partners = Partner::active()->get();
+        $s = SiteSetting::getGroup('partners');
+        return view('partners', compact('partners', 's'));
     }
 
     public function contact()

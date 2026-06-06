@@ -222,4 +222,38 @@ class SettingController extends Controller
 
         return back()->with('success', 'Background halaman Kegiatan berhasil diperbarui.');
     }
+
+    // ─── Mitra Kami ───────────────────────────────────────────────────────────
+
+    public function partners()
+    {
+        $settings = SiteSetting::getGroup('partners');
+        return view('admin.settings.partners', compact('settings'));
+    }
+
+    public function updatePartners(Request $request)
+    {
+        $request->validate([
+            'partners_hero_title'    => 'nullable|string|max:200',
+            'partners_hero_desc'     => 'nullable|string',
+            'partners_section_title' => 'nullable|string|max:200',
+            'partners_section_desc'  => 'nullable|string',
+            'partners_cta_title'     => 'nullable|string|max:200',
+            'partners_cta_desc'      => 'nullable|string',
+            'partners_hero_bg'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+        ]);
+
+        $this->saveImageSetting($request, 'partners_hero_bg', 'partners');
+
+        SiteSetting::saveGroup('partners', $request->only([
+            'partners_hero_title',
+            'partners_section_title',
+            'partners_section_desc',
+            'partners_cta_title',
+            'partners_cta_desc',
+            'partners_hero_desc',
+        ]));
+
+        return back()->with('success', 'Halaman Mitra Kami berhasil diperbarui.');
+    }
 }

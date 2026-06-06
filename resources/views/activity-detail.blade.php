@@ -4,7 +4,7 @@
 @section('content')
 
 {{-- ── Hero ── --}}
-<section class="pt-32 pb-12 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
+<section class="pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
     @if(!empty($s['activities_hero_bg']))
     style="background: linear-gradient(rgba(15,32,39,0.88), rgba(15,118,110,0.80)), url('{{ $s['activities_hero_bg'] }}') center/cover no-repeat;"
     @endif>

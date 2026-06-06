@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProgramController;
 use App\Http\Controllers\Admin\ActivityController;
 use App\Http\Controllers\Admin\MessageController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\SettingController;
 
 // ─── Public Routes ────────────────────────────────────────────────────────────
@@ -15,6 +16,7 @@ Route::get('/tentang',  [PageController::class, 'about'])->name('about');
 Route::get('/program',  [PageController::class, 'programs'])->name('programs');
 Route::get('/kegiatan', [PageController::class, 'activities'])->name('activities');
 Route::get('/kegiatan/{slug}', [PageController::class, 'activityDetail'])->name('activities.show');
+Route::get('/mitra',    [PageController::class, 'partners'])->name('partners');
 Route::get('/kontak',   [PageController::class, 'contact'])->name('contact');
 Route::post('/kontak',  [PageController::class, 'sendContact'])->name('contact.send');
 
@@ -37,6 +39,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Kegiatan (dengan upload foto)
         Route::resource('activities', ActivityController::class)->except(['show']);
 
+        // Mitra Kami
+        Route::resource('partners', PartnerController::class)->except(['show']);
+        Route::post('partners/order', [PartnerController::class, 'updateOrder'])->name('partners.order');
+
         // Pesan Masuk
         Route::get('pesan',                   [MessageController::class, 'index'])->name('messages.index');
         Route::get('pesan/{message}',         [MessageController::class, 'show'])->name('messages.show');
@@ -57,5 +63,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('pengaturan/program', [SettingController::class, 'updatePrograms'])->name('settings.programs.update');
         Route::get('pengaturan/kegiatan', [SettingController::class, 'activities'])->name('settings.activities');
         Route::post('pengaturan/kegiatan',[SettingController::class, 'updateActivities'])->name('settings.activities.update');
+        Route::get('pengaturan/mitra',    [SettingController::class, 'partners'])->name('settings.partners');
+        Route::post('pengaturan/mitra',   [SettingController::class, 'updatePartners'])->name('settings.partners.update');
     });
 });

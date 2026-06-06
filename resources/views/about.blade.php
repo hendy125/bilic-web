@@ -3,7 +3,7 @@
 
 @section('content')
 
-<section class="pt-32 pb-16 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
+<section class="pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
     @if(!empty($s['about_hero_image']))
     style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['about_hero_image'] }}') center/cover no-repeat;"
     @endif>

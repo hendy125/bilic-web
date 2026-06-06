@@ -159,6 +159,16 @@
                 Kegiatan & Capaian
             </a>
 
+            <a href="{{ route('admin.partners.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.partners.*') ? 'active' : '' }}">
+                <span class="icon-wrap">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </span>
+                Mitra Kami
+            </a>
+
 <a href="{{ route('admin.messages.index') }}"
                class="sidebar-link {{ request()->routeIs('admin.messages.*') ? 'active' : '' }}">
                 <span class="icon-wrap">
@@ -224,6 +234,16 @@
                     </svg>
                 </span>
                 Background Kegiatan
+            </a>
+
+            <a href="{{ route('admin.settings.partners') }}"
+               class="sidebar-link {{ request()->routeIs('admin.settings.partners*') ? 'active' : '' }}">
+                <span class="icon-wrap">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </span>
+                Background Mitra Kami
             </a>
 
             {{-- Lihat Website --}}
