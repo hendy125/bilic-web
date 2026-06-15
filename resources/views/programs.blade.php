@@ -4,9 +4,9 @@
 
 @section('content')
 
-<section class="pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
+<section class="hero-section pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
     @if(!empty($s['programs_hero_bg']))
-    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['programs_hero_bg'] }}') center/cover no-repeat;"
+    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['programs_hero_bg'] }}') center/cover no-repeat; background-size:cover; background-position:center center; background-attachment:scroll;"
     @endif>
     <div class="absolute inset-0 pattern-grid opacity-20"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

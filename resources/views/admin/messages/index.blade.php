@@ -35,6 +35,7 @@
 </div>
 
 <div class="admin-card overflow-hidden">
+    <div class="overflow-x-auto -webkit-overflow-scrolling-touch">
     <table class="w-full text-sm">
         <thead>
             <tr class="border-b border-gray-100">
@@ -106,6 +107,7 @@
         </tbody>
     </table>
 
+    </div>
     @if($messages->isEmpty())
     <div class="text-center py-16 text-gray-400">
         <svg class="w-12 h-12 mx-auto mb-3 opacity-40" fill="none" stroke="currentColor" viewBox="0 0 24 24">

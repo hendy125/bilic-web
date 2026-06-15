@@ -3,9 +3,9 @@
 
 @section('content')
 
-<section class="pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
+<section class="hero-section pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
     @if(!empty($s['about_hero_image']))
-    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['about_hero_image'] }}') center/cover no-repeat;"
+    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['about_hero_image'] }}') center/cover no-repeat; background-attachment:scroll; background-size:cover !important; background-position:center center !important;"
     @endif>
     <div class="absolute inset-0 pattern-grid opacity-20"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

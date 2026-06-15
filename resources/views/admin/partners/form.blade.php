@@ -1,11 +1,11 @@
 @extends('admin.layouts.app')
 @section('title', isset($partner->id) ? 'Edit Mitra' : 'Tambah Mitra')
 @section('page-title', isset($partner->id) ? 'Edit Mitra' : 'Tambah Mitra Baru')
-@section('page-subtitle', isset($partner->id) ? 'Perbarui informasi mitra' : 'Tambahkan perusahaan atau organisasi mitra baru')
+@section('page-subtitle', isset($partner->id) ? 'Perbarui logo dan link mitra' : 'Tambahkan logo dan link mitra baru')
 
 @section('content')
 
-<div class="max-w-2xl">
+<div class="max-w-xl">
     <form
         action="{{ isset($partner->id) ? route('admin.partners.update', $partner) : route('admin.partners.store') }}"
         method="POST"
@@ -13,27 +13,16 @@
         @csrf
         @if(isset($partner->id)) @method('PUT') @endif
 
-        {{-- Main Card --}}
-        <div class="admin-card p-6 mb-5">
-            <h3 class="text-sm font-semibold text-slate-700 mb-5 pb-3 border-b border-slate-100">Informasi Mitra</h3>
+        {{-- Nama disimpan hidden agar backend tidak error validasi, diisi otomatis dari URL atau default --}}
+        {{-- Jika partner sudah punya nama, kirim ulang apa adanya --}}
+        <input type="hidden" name="name" value="{{ old('name', $partner->name ?? 'Mitra') }}">
 
-            {{-- Name --}}
-            <div class="mb-5">
-                <label class="form-label" for="name">
-                    Nama Perusahaan / Organisasi <span class="text-red-500">*</span>
-                </label>
-                <input type="text" id="name" name="name"
-                       class="form-input @error('name') border-red-400 @enderror"
-                       value="{{ old('name', $partner->name ?? '') }}"
-                       placeholder="Contoh: Kementerian Sosial RI"
-                       required>
-                @error('name')
-                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                @enderror
-            </div>
+        {{-- Main Card --}}
+        <div class="admin-card p-6 mb-5 space-y-5">
+            <h3 class="text-sm font-semibold text-slate-700 pb-3 border-b border-slate-100">Pengaturan Mitra</h3>
 
             {{-- Website URL --}}
-            <div class="mb-5">
+            <div>
                 <label class="form-label" for="website_url">URL Website</label>
                 <div class="relative">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -49,20 +38,7 @@
                 @error('website_url')
                     <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
                 @enderror
-                <p class="text-xs text-slate-400 mt-1">Link ini akan digunakan saat pengunjung klik logo mitra.</p>
-            </div>
-
-            {{-- Description --}}
-            <div class="mb-5">
-                <label class="form-label" for="description">Deskripsi Singkat</label>
-                <input type="text" id="description" name="description"
-                       class="form-input @error('description') border-red-400 @enderror"
-                       value="{{ old('description', $partner->description ?? '') }}"
-                       placeholder="Misal: Lembaga pemerintah bidang sosial"
-                       maxlength="300">
-                @error('description')
-                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                @enderror
+                <p class="text-xs text-slate-400 mt-1">Link yang terbuka ketika pengunjung klik logo mitra.</p>
             </div>
 
             {{-- Order & Status --}}
@@ -89,8 +65,8 @@
 
         {{-- Logo Card --}}
         <div class="admin-card p-6 mb-5">
-            <h3 class="text-sm font-semibold text-slate-700 mb-1 pb-3 border-b border-slate-100">Logo Perusahaan</h3>
-            <p class="text-xs text-slate-400 mb-5">Format: JPG, PNG, WebP, SVG. Maks 2MB. Disarankan rasio 3:2 atau persegi.</p>
+            <h3 class="text-sm font-semibold text-slate-700 mb-1 pb-3 border-b border-slate-100">Logo</h3>
+            <p class="text-xs text-slate-400 mb-5">Format: JPG, PNG, WebP, SVG. Maks 2MB. Disarankan rasio persegi atau landscape.</p>
 
             {{-- Current logo preview --}}
             @if(isset($partner->id) && $partner->logo)
@@ -98,7 +74,7 @@
                 <p class="text-xs text-slate-500 mb-2 font-medium">Logo Saat Ini</p>
                 <div class="flex items-center gap-4">
                     <div class="w-28 h-20 bg-white rounded-lg border border-slate-200 flex items-center justify-center overflow-hidden p-2">
-                        <img src="{{ $partner->logo }}" alt="{{ $partner->name }}"
+                        <img src="{{ $partner->logo }}" alt="Logo"
                              class="max-w-full max-h-full object-contain">
                     </div>
                     <label class="flex items-center gap-2 cursor-pointer text-red-500 text-sm hover:text-red-600">
@@ -109,35 +85,29 @@
             </div>
             @endif
 
-            {{-- Upload new logo --}}
-            <div>
-                <label class="form-label" for="logo">
-                    {{ isset($partner->id) && $partner->logo ? 'Ganti Logo' : 'Upload Logo' }}
-                </label>
-                <div class="relative border-2 border-dashed border-slate-200 rounded-xl p-6 hover:border-primary transition-colors cursor-pointer"
-                     id="logo-drop-zone">
-                    <input type="file" name="logo" id="logo" accept="image/*"
-                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-                           onchange="previewLogo(this)">
-                    <div class="text-center" id="logo-placeholder">
-                        <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2">
-                            <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                            </svg>
-                        </div>
-                        <p class="text-sm text-slate-500">Klik atau drag gambar ke sini</p>
-                        <p class="text-xs text-slate-400 mt-1">JPG, PNG, WebP, SVG — maks 2MB</p>
+            {{-- Upload --}}
+            <div class="relative border-2 border-dashed border-slate-200 rounded-xl p-6 hover:border-primary transition-colors cursor-pointer">
+                <input type="file" name="logo" id="logo" accept="image/*"
+                       class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                       onchange="previewLogo(this)">
+                <div class="text-center" id="logo-placeholder">
+                    <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center mx-auto mb-2">
+                        <svg class="w-5 h-5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
                     </div>
-                    <div id="logo-preview" class="hidden text-center">
-                        <img id="logo-preview-img" src="" alt="Preview"
-                             class="max-h-24 max-w-full object-contain mx-auto rounded-lg mb-2">
-                        <p class="text-xs text-slate-500" id="logo-preview-name"></p>
-                    </div>
+                    <p class="text-sm text-slate-500">Klik atau drag gambar ke sini</p>
+                    <p class="text-xs text-slate-400 mt-1">JPG, PNG, WebP, SVG — maks 2MB</p>
                 </div>
-                @error('logo')
-                    <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
-                @enderror
+                <div id="logo-preview" class="hidden text-center">
+                    <img id="logo-preview-img" src="" alt="Preview"
+                         class="max-h-24 max-w-full object-contain mx-auto rounded-lg mb-2">
+                    <p class="text-xs text-slate-500" id="logo-preview-name"></p>
+                </div>
             </div>
+            @error('logo')
+                <p class="text-red-500 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
         {{-- Actions --}}

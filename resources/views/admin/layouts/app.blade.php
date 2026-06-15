@@ -90,6 +90,26 @@
             #sidebar-overlay { display: none; }
             #sidebar-overlay.visible { display: block; }
         }
+
+        /* ── Admin Mobile Responsive ─────────────────────────────── */
+        /* Tabel scroll horizontal di mobile */
+        .admin-card .overflow-x-auto,
+        .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+        /* Card responsif */
+        .admin-card { border-radius: 12px; }
+
+        /* Page title responsif */
+        @media (max-width: 640px) {
+            .page-header h1 { font-size: 1.25rem; }
+            .page-header p  { font-size: 0.75rem; }
+            .btn-primary, .btn-secondary, .btn-danger { font-size: 0.75rem; padding: 0.4rem 0.75rem; }
+            table th, table td { padding: 0.5rem 0.6rem; font-size: 0.75rem; }
+            .admin-card { padding: 1rem; }
+        }
+
+        /* Tombol aksi di tabel tidak terpotong */
+        .table-action-wrap { display: flex; gap: 4px; justify-content: flex-end; flex-wrap: wrap; }
     </style>
 </head>
 
@@ -329,7 +349,7 @@
         </header>
 
         {{-- Page Content --}}
-        <main class="flex-1 overflow-y-auto p-5 lg:p-6">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden p-4 sm:p-5 lg:p-6">
 
             {{-- Flash Messages --}}
             @if(session('success'))

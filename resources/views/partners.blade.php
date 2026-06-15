@@ -4,9 +4,9 @@
 @section('content')
 
 {{-- Hero --}}
-<section class="pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
+<section class="hero-section pt-48 pb-32 bg-gradient-to-br from-neutral-900 via-primary-dark to-primary-800 relative overflow-hidden"
     @if(!empty($s['partners_hero_bg']))
-    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['partners_hero_bg'] }}') center/cover no-repeat;"
+    style="background: linear-gradient(rgba(15,32,39,0.85), rgba(15,118,110,0.78)), url('{{ $s['partners_hero_bg'] }}') center/cover no-repeat; background-size:cover; background-position:center center; background-attachment:scroll;"
     @endif>
     <div class="absolute inset-0 pattern-grid opacity-20"></div>
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,42 +51,22 @@
             <div class="fade-up group">
                 @if($partner->website_url)
                 <a href="{{ $partner->website_url }}" target="_blank" rel="noopener noreferrer"
-                   class="block bg-white rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:border-primary-200 transition-all duration-300 p-6 text-center h-full">
+                   class="flex items-center justify-center bg-white rounded-2xl border border-neutral-100 shadow-sm hover:shadow-md hover:border-primary-200 transition-all duration-300 p-6 h-32">
                 @else
-                <div class="bg-white rounded-2xl border border-neutral-100 shadow-sm p-6 text-center h-full">
+                <div class="flex items-center justify-center bg-white rounded-2xl border border-neutral-100 shadow-sm p-6 h-32">
                 @endif
 
-                    {{-- Logo --}}
-                    <div class="flex items-center justify-center mb-4 h-20">
-                        @if($partner->logo)
-                            <img src="{{ $partner->logo }}"
-                                 alt="{{ $partner->name }}"
-                                 class="max-h-20 max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
-                        @else
-                            <div class="w-16 h-16 rounded-2xl bg-primary-50 flex items-center justify-center">
-                                <span class="font-serif text-2xl font-bold text-primary">
-                                    {{ strtoupper(substr($partner->name, 0, 1)) }}
-                                </span>
-                            </div>
-                        @endif
-                    </div>
-
-                    {{-- Name --}}
-                    <h3 class="font-semibold text-neutral-900 text-sm leading-snug mb-1">{{ $partner->name }}</h3>
-
-                    {{-- Description --}}
-                    @if($partner->description)
-                    <p class="text-xs text-neutral-400 leading-relaxed mt-1">{{ $partner->description }}</p>
-                    @endif
-
-                    {{-- Link badge --}}
-                    @if($partner->website_url)
-                    <div class="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-primary opacity-0 group-hover:opacity-100 transition-opacity">
-                        Kunjungi Website
-                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-                        </svg>
-                    </div>
+                    {{-- Logo only --}}
+                    @if($partner->logo)
+                        <img src="{{ $partner->logo }}"
+                             alt="{{ $partner->name }}"
+                             class="max-h-20 max-w-full object-contain group-hover:scale-105 transition-transform duration-300">
+                    @else
+                        <div class="w-16 h-16 rounded-2xl bg-primary-50 flex items-center justify-center">
+                            <span class="font-serif text-2xl font-bold text-primary">
+                                {{ strtoupper(substr($partner->name, 0, 1)) }}
+                            </span>
+                        </div>
                     @endif
 
                 @if($partner->website_url)

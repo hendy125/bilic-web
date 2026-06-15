@@ -4,20 +4,25 @@
 @section('content')
 
 {{-- ===== HERO ===== --}}
-<section class="relative min-h-screen flex items-center overflow-hidden"
-         @if(!empty($s['home_hero_bg']))
-         style="background: linear-gradient(rgba(15,32,39,0.82), rgba(15,118,110,0.75)), url('{{ $s['home_hero_bg'] }}') center/cover no-repeat;"
-         @else
-         style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #0f766e 100%);"
-         @endif>
+<section class="hero-section relative flex items-center overflow-hidden"
+         style="background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #0f766e 100%); min-height: 100svh;">
 
-    <div class="absolute inset-0 pattern-dots opacity-20"></div>
-    @if(empty($s['home_hero_bg']))
+    {{-- Background foto full — img tag agar tidak terpotong di mobile --}}
+    @if(!empty($s['home_hero_bg']))
+    <div style="position:absolute; inset:0; width:100%; height:100%; z-index:0; overflow:hidden;">
+        <img src="{{ $s['home_hero_bg'] }}"
+             alt=""
+             style="position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover; object-position:top center; display:block;">
+        <div style="position:absolute; inset:0; background:linear-gradient(rgba(15,32,39,0.80), rgba(15,118,110,0.72));"></div>
+    </div>
+    @else
     <div class="hero-blob absolute top-20 right-10 w-96 h-96 bg-primary-light"></div>
     <div class="hero-blob absolute bottom-20 left-10 w-72 h-72 bg-accent" style="animation-delay:-5s"></div>
     @endif
 
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20">
+    <div class="absolute inset-0 pattern-dots opacity-20" style="z-index:1; pointer-events:none;"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20" style="position:relative;z-index:2;">
         <div class="grid lg:grid-cols-2 gap-16 items-center">
             <div>
                 <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-1.5 mb-8">

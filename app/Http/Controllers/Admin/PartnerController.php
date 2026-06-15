@@ -75,9 +75,8 @@ class PartnerController extends Controller
     private function validatePartner(Request $request, ?int $ignoreId = null): array
     {
         return $request->validate([
-            'name'        => 'required|string|max:150',
+            'name'        => 'nullable|string|max:150',
             'website_url' => 'nullable|url|max:255',
-            'description' => 'nullable|string|max:300',
             'order'       => 'nullable|integer|min:0',
             'is_active'   => 'nullable|boolean',
             'logo'        => 'nullable|image|mimes:jpg,jpeg,png,webp,svg|max:2048',

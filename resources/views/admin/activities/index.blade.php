@@ -14,6 +14,7 @@
 </div>
 
 <div class="admin-card overflow-hidden">
+    <div class="overflow-x-auto -webkit-overflow-scrolling-touch">
     <table class="w-full text-sm">
         <thead>
             <tr class="border-b border-gray-100">
@@ -70,6 +71,7 @@
         </tbody>
     </table>
 
+    </div>
     @if($activities->isEmpty())
     <div class="text-center py-16 text-gray-400">
         <p class="text-sm">Belum ada kegiatan. <a href="{{ route('admin.activities.create') }}" class="text-primary hover:underline">Tambah sekarang</a></p>
